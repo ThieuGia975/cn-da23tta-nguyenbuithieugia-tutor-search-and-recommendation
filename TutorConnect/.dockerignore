@@ -6,3 +6,9 @@
 .env
 .env.*
 *.zip
+
+.private-objects/
+backups/
+*.dump
+*.sql.gz
+__pycache__/
