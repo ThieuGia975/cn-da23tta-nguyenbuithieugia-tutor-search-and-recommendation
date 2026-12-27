@@ -6,3 +6,9 @@
 **/__pycache__
 **/.pytest_cache
 *.zip
+
+.private-objects/
+backups/
+*.dump
+*.sql.gz
+__pycache__/
