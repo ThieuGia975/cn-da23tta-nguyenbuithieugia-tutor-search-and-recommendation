@@ -126,3 +126,36 @@ INSERT INTO favorites (UserID, TutorID) VALUES (14,1),(14,7),(15,3),(16,2),(16,4
 INSERT INTO tutor_views (UserID, TutorID) VALUES (14,1),(14,1),(14,7),(14,11),(15,3),(15,6),(15,12),(16,2),(16,4),(16,9),(17,8),(18,10),(18,4),(19,5),(19,1),(NULL,1),(NULL,2),(NULL,10);
 
 UPDATE tutors t SET ViewCount = (SELECT COUNT(*) FROM tutor_views v WHERE v.TutorID = t.TutorID) + 20;
+
+-- ===== 4. Số liệu biểu đồ cho bộ mẫu tiêu chuẩn (không dùng cho Demo100) =====
+SET NAMES utf8mb4;
+SET @dashboard_day = CURRENT_DATE();
+INSERT INTO tutor_requests
+  (StudentUserID,TutorID,SubjectID,GradeID,Mode,SessionsPerWeek,Message,Status,LessonDate,LessonTime,CreatedAt,UpdatedAt)
+SELECT u.UserID,t.TutorID,s.SubjectID,g.GradeID,'online',1,
+       CONCAT('[DEMO DASHBOARD v3.5] ',d.seq,'-',n.seq,' · Luyện Toán theo chuyên đề'),
+       CASE WHEN d.seq IN (3,7) AND n.seq=1 THEN 'cancelled'
+            WHEN d.seq=9 AND n.seq=2 THEN 'rejected'
+            ELSE 'completed' END,
+       DATE_SUB(@dashboard_day,INTERVAL d.days DAY),
+       MAKETIME(13+n.seq,0,0),
+       TIMESTAMP(DATE_SUB(@dashboard_day, INTERVAL (d.days+2) DAY),'09:00:00'),
+       TIMESTAMP(DATE_SUB(@dashboard_day, INTERVAL d.days DAY),'19:00:00')
+FROM
+ (SELECT 1 seq,142 days,2 qty UNION ALL SELECT 2,109,3
+  UNION ALL SELECT 3,81,4 UNION ALL SELECT 4,60,2 UNION ALL SELECT 5,49,5
+  UNION ALL SELECT 6,38,4 UNION ALL SELECT 7,30,2 UNION ALL SELECT 8,24,5
+  UNION ALL SELECT 9,18,3 UNION ALL SELECT 10,12,4
+  UNION ALL SELECT 11,8,1 UNION ALL SELECT 12,3,5) d
+JOIN (SELECT 1 seq UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5) n ON n.seq<=d.qty
+JOIN users u ON u.Email=CASE WHEN n.seq IN (1,2,4) THEN 'lananh@giasu.local' ELSE 'sang@giasu.local' END AND u.Role='student'
+JOIN users tu ON tu.Email='triet@giasu.local' AND tu.Role='tutor'
+JOIN tutors t ON t.UserID=tu.UserID AND t.Status='approved'
+JOIN subjects s ON s.SubjectName='Toán'
+JOIN grade_levels g ON g.GradeName='Lớp 12'
+WHERE DATABASE() <> 'tutorconnect_demo100'
+  AND COALESCE(@tc_skip_dashboard_demo, 0) = 0
+  AND NOT EXISTS (
+ SELECT 1 FROM tutor_requests b WHERE b.StudentUserID=u.UserID AND b.TutorID=t.TutorID
+  AND b.Message=CONCAT('[DEMO DASHBOARD v3.5] ',d.seq,'-',n.seq,' · Luyện Toán theo chuyên đề')
+);
