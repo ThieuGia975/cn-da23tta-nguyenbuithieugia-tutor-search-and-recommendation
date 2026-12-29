@@ -1,0 +1,214 @@
+/* design.md tokens shared by public pages and all three workspaces. */
+:root {
+  --color-mint: #55da9b;
+  --color-ink: #002333;
+  --color-cyan: #24c2f2;
+  --color-technical-ink: #0b1926;
+  --color-black: #000000;
+  --color-footer: #0b1215;
+  --color-muted: #394649;
+  --color-rule: #dcdee1;
+  --color-muted-surface: #f4f4f4;
+  --color-soft: #fafafa;
+  --color-white: #ffffff;
+  --color-purple: #5620c1;
+  --color-stat: #232424;
+  --tc-font: 'GT Walsheim Pro', 'DM Sans', 'Be Vietnam Pro', Arial, sans-serif;
+  --tc-radius-control: 4px;
+  --tc-radius-card: 8px;
+  --tc-radius-conversion: 12px;
+  --tc-radius-filter: 100px;
+  --tc-action-ease: cubic-bezier(0.37, 0.01, 0, 0.98);
+  --tc-catalog-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --tc-portrait-shadow: 0 2px 4px rgba(180, 184, 184, 0.5);
+  --tc-blue: var(--color-ink);
+  --tc-blue-hover: var(--color-technical-ink);
+  --tc-blue-soft: var(--color-muted-surface);
+  --tc-navy: var(--color-black);
+  --tc-ink: var(--color-ink);
+  --tc-muted: var(--color-muted);
+  --tc-page: var(--color-soft);
+  --tc-white: var(--color-white);
+  --tc-border: var(--color-rule);
+  --tc-radius: var(--tc-radius-control);
+  --tc-shadow: none;
+  --brand: var(--color-ink);
+  --brand-dark: var(--color-technical-ink);
+  --brand-deep: var(--color-ink);
+  --brand-soft: var(--color-muted-surface);
+  --accent: var(--color-mint);
+  --accent-dark: var(--color-ink);
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --line: var(--color-rule);
+  --surface: var(--color-white);
+  --page: var(--color-soft);
+  --shadow: none;
+  --color-blue-50: var(--color-soft);
+  --color-blue-100: var(--color-rule);
+  --color-blue-200: var(--color-rule);
+  --color-blue-500: var(--color-ink);
+  --color-blue-600: var(--color-ink);
+  --color-blue-700: var(--color-ink);
+  --color-blue-800: var(--color-ink);
+  --color-blue-900: var(--color-ink);
+  --color-blue-950: var(--color-technical-ink);
+  --color-violet-50: var(--color-soft);
+  --color-violet-100: var(--color-muted-surface);
+  --color-violet-200: var(--color-rule);
+  --color-violet-700: var(--color-ink);
+  --color-violet-800: var(--color-ink);
+  --color-violet-900: var(--color-ink);
+}
+body {
+  background: var(--color-soft);
+  color: var(--color-ink);
+  font-family: var(--tc-font);
+  font-feature-settings: normal;
+}
+h1,
+h2,
+h3,
+h4,
+.tc-heading {
+  letter-spacing: normal;
+}
+.tc-heading {
+  font-weight: 700;
+}
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+.tc-btn {
+  border-radius: var(--tc-radius-control);
+  font-weight: 700;
+  transition:
+    background-color 0.5s var(--tc-action-ease),
+    border-color 0.5s var(--tc-action-ease),
+    color 0.5s var(--tc-action-ease);
+}
+.tc-btn.tc-btn-brand,
+.tc-btn.tc-btn-accent {
+  min-height: 48px;
+  padding: 11px 23px;
+  color: var(--color-black);
+  background: var(--color-mint);
+  border: 1px solid transparent;
+  font-size: 16px;
+  line-height: 24px;
+}
+.tc-btn:is(.tc-btn-brand, .tc-btn-accent):hover:not(:disabled) {
+  color: var(--color-black);
+  background: var(--color-cyan);
+  filter: none;
+}
+.tc-btn.tc-btn-outline,
+.tc-btn.tc-btn-soft {
+  background: var(--tc-surface, #fff);
+  color: var(--color-ink);
+  border-color: var(--color-muted);
+}
+.tc-btn:is(.tc-btn-outline, .tc-btn-soft):hover:not(:disabled) {
+  background: var(--color-muted-surface);
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+.tc-panel,
+.tc-state,
+.tc-danger,
+.tc-work-card,
+.tc-work-heading,
+.tc-work-note,
+.tc-work-place,
+.tc-work-loading {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--tc-radius-card);
+  box-shadow: none;
+}
+.tc-panel,
+.tc-work-card,
+.tc-work-heading,
+.tc-work-loading,
+.tc-state {
+  background: var(--tc-surface, #fff);
+}
+.tc-work-heading {
+  color: var(--color-ink);
+}
+.tc-work-place {
+  background: var(--color-soft);
+  border-style: dashed;
+}
+.tc-work-danger {
+  background: #a11b39;
+  color: var(--color-white);
+}
+.tc-work-danger:hover:not(:disabled) {
+  background: #831831;
+}
+.tc-chip {
+  background: var(--color-muted-surface);
+  color: var(--color-muted);
+  border-radius: var(--tc-radius-control);
+  font-size: 13px;
+}
+.tc-input,
+.tc-work-field {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--tc-radius-control);
+  color: var(--color-ink);
+  background: var(--tc-surface, #fff);
+}
+.tc-work-field {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+}
+.tc-input::placeholder,
+.tc-work-field::placeholder {
+  color: var(--color-muted);
+}
+:is(.tc-input, .tc-work-field):focus {
+  border-color: var(--color-ink);
+}
+:where(input[type='checkbox'], input[type='radio'], progress) {
+  accent-color: var(--color-ink);
+}
+.tc-spinner {
+  border-color: var(--color-rule);
+  border-right-color: var(--color-ink);
+}
+.tc-route-loading > div span {
+  background: var(--color-muted-surface);
+  border-radius: var(--tc-radius-control);
+}
+.tc-chat-widget > button {
+  background: var(--color-mint);
+  color: var(--color-black);
+  border-radius: var(--tc-radius-control);
+  box-shadow: none;
+  transition: background-color 0.5s var(--tc-action-ease);
+}
+.tc-chat-widget > button:hover {
+  background: var(--color-cyan);
+}
+.tc-chat-widget section[role='dialog'] {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--tc-radius-card);
+  box-shadow: var(--tc-catalog-shadow);
+}
+@media (max-width: 42rem) {
+  .tc-work-field,
+  .tc-input {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-btn,
+  .tc-chat-widget > button {
+    transition: none;
+  }
+}
