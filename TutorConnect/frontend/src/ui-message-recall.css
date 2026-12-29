@@ -1,0 +1,58 @@
+.tc-recall {
+  color: var(--st-heading);
+  min-width: 0;
+  text-align: start;
+}
+.tc-recall-trigger {
+  color: var(--st-link);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  padding: 4px 0;
+  min-height: 32px;
+  text-align: start;
+  font-size: 13px;
+}
+.tc-recall-confirm {
+  max-width: 22rem;
+  background: var(--st-card);
+  border: 1px solid var(--st-border);
+  border-radius: 6px;
+  padding: 8px;
+  margin-top: 4px;
+  white-space: normal;
+}
+.tc-recall-confirm[hidden] {
+  display: none;
+}
+.tc-recall-confirm p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--st-muted);
+  white-space: normal;
+}
+.tc-recall-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.tc-recall-muted {
+  color: var(--st-muted);
+  font-style: italic;
+}
+.tc-recall-error {
+  display: block;
+  margin-top: 6px;
+  color: var(--st-danger);
+}
+.ws-modern .tc-msg-row .tc-msg-bubble:has(> p.tc-recall-muted) {
+  background: var(--st-soft);
+  color: var(--st-muted);
+  border: 1px dashed var(--st-border);
+}
+.tc-msg-row.is-own .tc-msg-bubble .tc-recall-trigger {
+  color: inherit;
+}
+.tc-msg-row.is-own .tc-msg-bubble .tc-recall {
+  color: inherit;
+}
