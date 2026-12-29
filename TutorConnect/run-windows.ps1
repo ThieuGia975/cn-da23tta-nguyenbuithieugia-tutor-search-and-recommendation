@@ -12,7 +12,7 @@ if (!(Test-Path -LiteralPath '.\.env')) {
     $db = New-Secret 20
     $root = New-Secret 20
     $jwt = New-Secret 32
-    "WEB_PORT=8080","DB_NAME=tutorconnect","DB_USER=tutorconnect","DB_PASSWORD=$db","MYSQL_ROOT_PASSWORD=$root","JWT_SECRET=$jwt","RECOMMENDER_URL=" | Set-Content -Encoding ascii .env
+    "WEB_PORT=8080","DB_NAME=tutorconnect","DB_USER=tutorconnect","DB_PASSWORD=$db","MYSQL_ROOT_PASSWORD=$root","JWT_SECRET=$jwt","RECOMMENDER_URL=","APP_BASE_URL=http://localhost:8080" | Set-Content -Encoding ascii .env
 }
 if ($Python) { $env:RECOMMENDER_URL = 'http://recommender:8000'; docker compose --profile python up --build -d }
 else { $env:RECOMMENDER_URL = ''; docker compose up --build -d }
