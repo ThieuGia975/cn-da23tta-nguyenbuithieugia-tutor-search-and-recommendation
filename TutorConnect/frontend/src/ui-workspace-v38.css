@@ -1,0 +1,192 @@
+.ws-shell.ws-modern {
+  --ws-ink: var(--tc-dark-fg, #112855);
+  --ws-primary: #1847ad;
+  --ws-bg: var(--tc-dark-band, #f3f6fb);
+  --ws-line: var(--tc-dark-line, #d7e2f2);
+  --ws-muted: var(--tc-dark-muted, #4a617f);
+  --ws-radius: 7px;
+}
+.ws-modern .ws-sidebar {
+  background: #112855;
+  color: #fff;
+  border-color: #23436c;
+  scrollbar-width: thin;
+  scrollbar-color: #5876a5 #112855;
+}
+.ws-modern .ws-sidebar-head,
+.ws-modern .ws-sidebar-footer {
+  border-color: #355179;
+}
+.ws-modern .ws-brand {
+  padding: 3px 2px 12px;
+}
+.ws-modern .ws-brand small,
+.ws-modern .ws-navgroup > p {
+  color: #b1c6e8;
+}
+.ws-modern .ws-sidebar .ws-navlink {
+  color: #dce9fb;
+  min-height: 34px;
+  border-radius: 6px;
+}
+.ws-modern .ws-sidebar .ws-navlink:hover,
+.ws-modern .ws-sidebar .ws-navlink.is-active {
+  background: #234d91;
+  color: #fff;
+}
+.ws-modern .ws-sidebar .ws-navlink.is-active {
+  box-shadow: inset 3px 0 #8cbbff;
+}
+.ws-modern .ws-sidebar :where(button, a):focus-visible {
+  outline: 2px solid #b6d5ff;
+  outline-offset: -2px;
+}
+.ws-modern .ws-sidebar .ws-unread {
+  background: #a82e42;
+}
+.ws-modern .ws-topbar {
+  min-height: 57px;
+  background: var(--tc-surface, #fff);
+}
+.ws-modern .ws-icon-btn {
+  border-radius: 6px;
+}
+.ws-modern .ws-desktop-rail {
+  display: none;
+}
+.ws-modern .ws-page-title h1 {
+  font-size: clamp(22px, 2.4vw, 30px);
+}
+.ws-modern .ws-content {
+  max-width: none;
+}
+.ws-modern .ws-dashboard-first {
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+}
+.ws-modern .ws-dashboard-first > * {
+  min-width: 0;
+}
+.ws-modern .ws-dashboard-first .ws-next {
+  background: linear-gradient(
+    110deg,
+    var(--tc-dark-surface, #fff),
+    var(--tc-dark-band, #edf4ff)
+  ) !important;
+}
+.ws-modern .ws-dashboard-first .ws-quick-grid {
+  gap: 0.42rem;
+}
+.ws-modern .ws-dashboard-first .ws-quick {
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+}
+.ws-modern .ws-dashboard-first .ws-tool-icon {
+  border-radius: 6px;
+}
+.ws-modern .ov35-panel,
+.ws-modern .ov35-metric,
+.ws-modern .ov35-hero {
+  border-radius: 7px;
+}
+.ws-modern .ws-teaching-full {
+  min-width: 0;
+}
+.ws-modern .ws-week-desktop > div {
+  border-radius: 7px;
+}
+@media (min-width: 780px) {
+  .ws-modern .ws-dashboard-first {
+    grid-template-columns: minmax(0, 1.38fr) minmax(265px, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .ws-shell.ws-modern {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+  .ws-shell.ws-modern.ws-rail-wide {
+    grid-template-columns: 218px minmax(0, 1fr);
+  }
+  .ws-modern .ws-sidebar {
+    padding: 9px 8px;
+    height: 100dvh;
+    width: auto;
+    inset: auto;
+    top: 0;
+  }
+  .ws-modern .ws-desktop-rail {
+    display: grid;
+  }
+  .ws-modern .ws-content {
+    padding: 17px clamp(15px, 2vw, 28px) 27px;
+  }
+  .ws-modern .ws-topbar {
+    padding: 8px clamp(15px, 2vw, 28px);
+  }
+  .ws-modern .ws-sidebar-head {
+    min-height: 47px;
+  }
+  .ws-modern .ws-nav {
+    gap: 7px;
+    padding: 9px 0 8px;
+  }
+  .ws-modern .ws-navgroup + .ws-navgroup {
+    border-top: 1px solid #355179;
+    padding-top: 7px;
+  }
+  .ws-modern:not(.ws-rail-wide) .ws-brand-text,
+  .ws-modern:not(.ws-rail-wide) .ws-sidebar .ws-navlabel,
+  .ws-modern:not(.ws-rail-wide) .ws-navgroup > p {
+    display: none;
+  }
+  .ws-modern:not(.ws-rail-wide) .ws-sidebar .ws-navlink {
+    justify-content: center;
+    padding: 0;
+    position: relative;
+    width: 41px;
+  }
+  .ws-modern:not(.ws-rail-wide) .ws-sidebar .ws-unread {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 0 2px;
+    min-width: 12px;
+    text-align: center;
+    font-size: 8px;
+  }
+  .ws-modern:not(.ws-rail-wide) .ws-brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+}
+.ws-profile-columns {
+  display: grid;
+  align-items: start;
+  gap: 13px;
+  min-width: 0;
+}
+.ws-profile-columns > * {
+  min-width: 0;
+}
+.ws-profile-avatar {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.ws-profile-avatar .ws-panel {
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .ws-profile-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(245px, 29%);
+  }
+  .ws-profile-photo {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ws-profile-columns > #thong-tin-tai-khoan {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
