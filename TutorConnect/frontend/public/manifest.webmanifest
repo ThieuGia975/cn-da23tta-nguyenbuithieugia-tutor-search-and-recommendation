@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "LearnBridge · Kết nối tri thức",
+  "short_name": "LearnBridge",
+  "lang": "vi",
+  "description": "Tìm, so sánh và đặt lịch học với gia sư phù hợp.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f9f4f2",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/learnbridge-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    {
+      "src": "/learnbridge-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}
