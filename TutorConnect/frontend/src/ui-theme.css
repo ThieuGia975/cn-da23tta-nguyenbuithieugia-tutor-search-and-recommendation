@@ -1,0 +1,321 @@
+/* Shared modes for the Skillshare-based tutor interface. Preserve solid
+   black/white on brand stages and use separate adaptive document surfaces. */
+:root {
+  color-scheme: light;
+  --tc-surface: #fff;
+  --tc-strong-line: #394649;
+  --tc-link: #002333;
+  --st-page: var(--color-soft);
+  --st-card: var(--tc-surface);
+  --st-soft: var(--color-soft);
+  --st-tint: var(--color-muted-surface);
+  --st-border: var(--color-rule);
+  --st-outline: var(--tc-strong-line);
+  --st-heading: var(--color-ink);
+  --st-label: var(--color-ink);
+  --st-muted: var(--color-muted);
+  --st-link: var(--tc-link);
+  --st-primary: var(--color-mint);
+  --st-hover: var(--color-cyan);
+  --st-focus: var(--color-cyan);
+  --st-on-primary: var(--color-black);
+  --st-brand: var(--color-black);
+  --st-brand-deep: var(--color-footer);
+  --st-on-brand: #fff;
+  --st-on-brand-muted: #dcdee1;
+  --st-on-brand-link: #24c2f2;
+  --st-success: #0b5c42;
+  --st-success-bg: #e3f5ec;
+  --st-success-line: #a6d9c2;
+  --st-danger: #8c1230;
+  --st-danger-bg: #fff1f3;
+  --st-danger-line: #efbcc7;
+  --st-warning: #684312;
+  --st-warning-bg: #fff5df;
+  --st-warning-line: #e7cd94;
+  --st-shadow-sm: var(--tc-catalog-shadow);
+  --st-shadow: var(--tc-catalog-shadow);
+  --st-shadow-deep: var(--tc-catalog-shadow);
+  --surface: var(--tc-surface);
+  --tc-white: var(--tc-surface);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ink: #eaf4f4;
+  --color-technical-ink: #e7f3f4;
+  --color-muted: #bacbcd;
+  --color-rule: #43565c;
+  --color-muted-surface: #213339;
+  --color-soft: #101e24;
+  --tc-surface: #16282f;
+  --tc-strong-line: #758a91;
+  --tc-link: var(--color-cyan);
+  --tc-dark-surface: var(--tc-surface);
+  --tc-dark-band: var(--color-soft);
+  --tc-dark-wash: var(--color-muted-surface);
+  --tc-dark-line: var(--color-rule);
+  --tc-dark-strong-line: var(--tc-strong-line);
+  --tc-dark-fg: var(--color-ink);
+  --tc-dark-muted: var(--color-muted);
+  --tc-dark-ok-bg: #18392f;
+  --tc-dark-ok-fg: #a1efd1;
+  --tc-dark-bad-bg: #3e252b;
+  --tc-dark-bad-fg: #ffb2c3;
+  --tc-dark-warn-bg: #3e3220;
+  --tc-dark-warn-fg: #f8d787;
+  --st-success: var(--tc-dark-ok-fg);
+  --st-success-bg: var(--tc-dark-ok-bg);
+  --st-success-line: #518477;
+  --st-danger: var(--tc-dark-bad-fg);
+  --st-danger-bg: var(--tc-dark-bad-bg);
+  --st-danger-line: #a66172;
+  --st-warning: var(--tc-dark-warn-fg);
+  --st-warning-bg: var(--tc-dark-warn-bg);
+  --st-warning-line: #8b754d;
+  --color-slate-50: var(--color-soft);
+  --color-slate-100: var(--color-muted-surface);
+  --color-slate-200: var(--color-rule);
+  --color-slate-300: var(--tc-strong-line);
+  --color-slate-400: var(--color-muted);
+  --color-slate-500: var(--color-muted);
+  --color-slate-600: var(--color-muted);
+  --color-slate-700: var(--color-ink);
+  --color-slate-800: var(--color-ink);
+  --color-slate-900: var(--color-ink);
+  --color-slate-950: var(--color-ink);
+  --color-gray-50: var(--color-soft);
+  --color-gray-100: var(--color-muted-surface);
+  --color-gray-200: var(--color-rule);
+  --color-gray-600: var(--color-muted);
+  --color-gray-700: var(--color-ink);
+  --color-gray-800: var(--color-ink);
+  --color-gray-900: var(--color-ink);
+  --color-emerald-50: var(--st-success-bg);
+  --color-emerald-100: var(--st-success-bg);
+  --color-emerald-200: var(--st-success-line);
+  --color-emerald-700: var(--st-success);
+  --color-emerald-800: var(--st-success);
+  --color-emerald-900: var(--st-success);
+  --color-green-50: var(--st-success-bg);
+  --color-green-100: var(--st-success-bg);
+  --color-green-200: var(--st-success-line);
+  --color-green-700: var(--st-success);
+  --color-green-800: var(--st-success);
+  --color-green-900: var(--st-success);
+  --color-amber-50: var(--st-warning-bg);
+  --color-amber-100: var(--st-warning-bg);
+  --color-amber-200: var(--st-warning-line);
+  --color-amber-700: var(--st-warning);
+  --color-amber-800: var(--st-warning);
+  --color-amber-900: var(--st-warning);
+  --color-amber-950: var(--st-warning);
+  --color-red-50: var(--st-danger-bg);
+  --color-red-100: var(--st-danger-bg);
+  --color-red-200: var(--st-danger-line);
+  --color-red-700: var(--st-danger);
+  --color-red-800: var(--st-danger);
+  --color-red-900: var(--st-danger);
+  --color-rose-50: var(--st-danger-bg);
+  --color-rose-100: var(--st-danger-bg);
+  --color-rose-200: var(--st-danger-line);
+  --color-rose-700: var(--st-danger);
+  --color-rose-800: var(--st-danger);
+  --color-rose-900: var(--st-danger);
+}
+body {
+  scrollbar-color: var(--color-muted) var(--color-soft);
+}
+#root :where(main, h1, h2, h3, p) {
+  overflow-wrap: break-word;
+}
+.tc39-nav-actions .tc-theme-toggle,
+.ws-modern .tc-theme-toggle,
+.tc38-admin-shell .tc-theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+  border: 1px solid #394649;
+  border-radius: var(--tc-radius-control);
+  background: var(--color-footer);
+  color: #fff;
+  line-height: 1;
+  transition:
+    background-color 0.1s,
+    color 0.1s;
+}
+:is(.tc39-nav-actions, .ws-modern, .tc38-admin-shell) .tc-theme-toggle:hover,
+:is(.tc39-nav-actions, .ws-modern, .tc38-admin-shell) .tc-theme-toggle[aria-pressed='true'] {
+  color: var(--color-cyan);
+  border-color: var(--color-cyan);
+  background: var(--color-stat);
+}
+:is(.tc39-nav-actions, .ws-modern, .tc38-admin-shell) .tc-theme-toggle:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+:is(.ws-modern, .tc38-admin-shell) .tc-theme-toggle:disabled {
+  opacity: 0.6;
+}
+/* Reserve room for the extra theme control without wrapping the fixed header. */
+@media (max-width: 1240px) {
+  .tc39-nav-primary,
+  .tc39-nav-account {
+    display: none;
+  }
+  .tc39-nav-actions .tc39-nav-menu {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 810px) {
+  .tc39-nav-actions .tc-theme-toggle {
+    flex-basis: 44px;
+    width: 44px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 425px) {
+  .tc39-nav-search span {
+    display: none;
+  }
+  .tc39-nav-actions .tc39-nav-search {
+    min-width: 44px;
+  }
+}
+@media (max-width: 355px) {
+  .tc39-nav-actions {
+    gap: 4px;
+  }
+  .tc39-nav-row .rd-brand {
+    gap: 5px;
+    font-size: 16px;
+  }
+  .tc39-nav-row .rd-brand-mark {
+    width: 25px;
+  }
+}
+#root .ws-profile-columns {
+  grid-template-columns: minmax(0, 1fr);
+}
+#root :is(.ws-profile-columns > *, .ws-profile-photo, .ws-profile-avatar, .ws-profile-avatar > *) {
+  min-width: 0;
+  max-width: 100%;
+}
+#root .ws-profile-photo input[type='file'] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  #root .ws-profile-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(245px, 0.35fr);
+  }
+}
+@media (max-width: 419px) {
+  #root .ws-top-actions-tutor .ws-tutor-logout {
+    width: 38px;
+    padding: 0;
+    gap: 0;
+  }
+  #root .ws-top-actions-tutor .ws-tutor-logout span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+[data-theme='dark'] #root :is(.bg-white, .bg-\[var\(--color-white\)\]) {
+  background-color: var(--tc-surface);
+}
+/* Quiet surfaces are intentionally separate from reversed header text and
+   from black type over the mint and cyan selection fills. */
+[data-theme='dark'] #root :is(.tc-input, .tc-work-field, .tc-auth-input, .ws-design-field) {
+  background-color: var(--tc-surface);
+  color: var(--color-ink);
+}
+[data-theme='dark']
+  #root
+  :is(
+    .tc39-nav-pop,
+    .tc-design-home,
+    .tc-design-hero,
+    .tc-design-grades,
+    .tc-design-search .tc-design-intro,
+    .tc-design-library .rd-library-hero,
+    .tc-design-auth,
+    .tc-design-auth .tc-auth-layout
+  ) {
+  background-color: var(--color-footer);
+}
+[data-theme='dark']
+  #root
+  :is(
+    .tc-design-home .tc-design-hero-copy,
+    .tc-design-home .tc-design-grades,
+    .tc-design-search .tc-design-intro,
+    .tc-design-library .rd-library-hero,
+    .tc-design-auth .tc-auth-surface
+  ) {
+  color: var(--color-ink);
+}
+[data-theme='dark'] #root .tc-design-benefits svg {
+  color: var(--color-cyan);
+}
+[data-theme='dark'] #root :is(.tc-design-faq details, .tc-design-policy .tc-design-policy-body h2) {
+  border-color: var(--color-rule);
+}
+[data-theme='dark'] #root :is(.tc-design-search, .tc-design-library) .tc-design-catalog {
+  border-block-start: 1px solid #26363c;
+}
+[data-theme='dark']
+  #root
+  .tc-design-search
+  :is(.tc-search-form, .tc-search-toolbar, .tc-search-pager)
+  .tc-btn.tc-btn-outline:hover:not(:disabled) {
+  background: var(--color-cyan);
+  color: #000;
+}
+[data-theme='dark'] #root .tc-design-auth .tc-auth-role input:checked + span small {
+  color: #002333;
+}
+[data-theme='dark']
+  #root
+  :is(.ws-modern, .tc38-admin-shell)
+  :is(.ov35-bar-track i, .tc35-ad-stat-ratio) {
+  background-color: var(--color-mint);
+}
+[data-theme='dark'] #root :is(.tc-design-portrait, .tc-design-card, .tc-work-card) {
+  box-shadow: none;
+}
+[data-theme='dark']
+  #root
+  :is(.tc-state, .tc-course-page, .tc-chat-widget, [role='dialog'])
+  :is(.tc-input, textarea:not(.tc-auth-input)) {
+  background-color: var(--tc-surface);
+  color: var(--color-ink);
+}
+select option {
+  color: var(--color-ink);
+  background: var(--tc-surface);
+}
+:where(table, .tc-transfer-slip, .tc-payment-summary, .tc-course-invoice) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Legacy text utility classes also appear in payment help links and analytics. */
+[data-theme='dark'] #root .text-brand {
+  color: var(--tc-link);
+}
+[data-theme='dark'] #root .text-deep {
+  color: var(--color-ink);
+}
+[data-theme='dark'] #root .bg-\[\#e6f0ff\] {
+  background-color: var(--color-muted-surface);
+}
