@@ -1,4 +1,4 @@
-"""Optional internal recommendation engine for TutorConnect."""
+"""Optional internal recommendation engine for LearnBridge."""
 
 from __future__ import annotations
 
@@ -98,7 +98,9 @@ def text_similarity(goal: str, candidates: list[Candidate]) -> list[float]:
     if not goal or not any(ch.isalnum() for ch in goal):
         return [0.0] * len(candidates)
     documents = [
-        normalize(" ".join((t.headline, " ".join(t.subjects), " ".join(t.goals), t.bio)))
+        normalize(
+            " ".join((t.headline, " ".join(t.subjects), " ".join(t.goals), t.bio))
+        )
         for t in candidates
     ]
     # Fit one vocabulary to the current candidate set and the query, not to user
@@ -106,7 +108,9 @@ def text_similarity(goal: str, candidates: list[Candidate]) -> list[float]:
     # avoiding reliance on a Vietnamese word-segmentation dependency.
     try:
         matrix = TfidfVectorizer(
-            analyzer="char_wb", ngram_range=(2, 4), max_features=12_000,
+            analyzer="char_wb",
+            ngram_range=(2, 4),
+            max_features=12_000,
             sublinear_tf=True,
         ).fit_transform([goal, *documents])
     except ValueError:
@@ -122,7 +126,9 @@ def rank(criteria: Criteria, candidates: list[Candidate]) -> list[Match]:
     city = normalize(criteria.city)
     goal = normalize(criteria.goal)
     has_goal = any(ch.isalnum() for ch in goal)
-    similarities = text_similarity(goal, candidates) if has_goal else [0.0] * len(candidates)
+    similarities = (
+        text_similarity(goal, candidates) if has_goal else [0.0] * len(candidates)
+    )
     result = []
 
     for tutor, goal_score in zip(candidates, similarities):
@@ -153,7 +159,9 @@ def rank(criteria: Criteria, candidates: list[Candidate]) -> list[Match]:
                 features["budget"] = 1.0
                 reasons.append("Trong ngân sách")
             else:
-                features["budget"] = max(0.0, 1.0 - (tutor.price / criteria.budget - 1.0) / 0.3)
+                features["budget"] = max(
+                    0.0, 1.0 - (tutor.price / criteria.budget - 1.0) / 0.3
+                )
                 reasons.append("Cao hơn ngân sách")
         if wanted_slots:
             tutor_slots = {(entry.day, entry.slot) for entry in tutor.availability}
@@ -185,10 +193,13 @@ def rank(criteria: Criteria, candidates: list[Candidate]) -> list[Match]:
         result.append((score, numerator / denominator, tutor, reasons))
 
     result.sort(key=lambda row: (-row[0], -row[1], -row[2].reviews, row[2].id))
-    return [Match(id=tutor.id, score=score, reasons=reasons) for score, _, tutor, reasons in result]
+    return [
+        Match(id=tutor.id, score=score, reasons=reasons)
+        for score, _, tutor, reasons in result
+    ]
 
 
-app = FastAPI(title="TutorConnect Recommender", version="1.0.0")
+app = FastAPI(title="LearnBridge Recommender", version="1.0.0")
 
 
 @app.get("/health")
