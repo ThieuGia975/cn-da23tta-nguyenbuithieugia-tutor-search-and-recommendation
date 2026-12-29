@@ -1,0 +1,892 @@
+/* DESIGN.md: existing workspace tools use the same flat surfaces, ink and controls.
+   Marketing-only ribbons, testimonial badges and offers stay out of the work area. */
+:is(.ws-modern, .tc38-admin-shell) {
+  --workspace-topbar: 64px;
+  --workspace-control: 4px;
+  --workspace-card: 8px;
+  --workspace-hover: cubic-bezier(0.37, 0.01, 0, 0.98);
+  --console-ink: var(--color-ink);
+  --console-muted: var(--color-muted);
+  --console-bg: var(--color-soft);
+  --console-border: var(--color-rule);
+  --console-strong-border: var(--color-rule);
+  --console-accent: var(--color-ink);
+  --console-rail: var(--color-black);
+  --console-nav-ink: var(--color-white);
+  --console-blue-wash: var(--color-soft);
+  --console-teal: var(--color-ink);
+  --console-r: 8px;
+  background: var(--color-soft);
+  color: var(--color-ink);
+}
+
+.ws-shell.ws-modern {
+  --ws-ink: var(--color-ink);
+  --ws-primary: var(--color-ink);
+  --ws-bg: var(--color-soft);
+  --ws-line: var(--color-rule);
+  --ws-muted: var(--color-muted);
+  --ws-teal: var(--color-ink);
+  --ws-radius: var(--workspace-card);
+}
+.tc-admin-shell.tc32-admin-shell.tc38-admin-shell {
+  --console-bg: var(--color-soft);
+  --console-ink: var(--color-ink);
+  --console-muted: var(--color-muted);
+  --console-accent: var(--color-ink);
+  --console-border: var(--color-rule);
+  --console-strong-border: var(--color-rule);
+  --console-rail: var(--color-black);
+  --console-nav-ink: var(--color-white);
+  --console-r: 8px;
+}
+
+/* Navigation: black default, white labels, cyan for the current location. */
+.ws-modern .ws-topbar,
+.tc38-admin-shell .tc-admin-toolbar.tc32-admin-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 42;
+  min-height: var(--workspace-topbar);
+  color: var(--color-white);
+  background: var(--color-black);
+  border-bottom-color: var(--color-muted);
+}
+.ws-modern .ws-topbar {
+  gap: 8px;
+}
+.ws-modern .ws-sidebar,
+.tc38-admin-shell .tc-admin-sidebar.tc32-admin-sidebar {
+  background: var(--color-black);
+  color: var(--color-white);
+  border-color: var(--color-muted);
+  scrollbar-color: var(--color-muted) var(--color-black);
+}
+.ws-modern :is(.ws-sidebar-head, .ws-sidebar-footer, .ws-navgroup + .ws-navgroup),
+.tc38-admin-shell[data-collapsed='true'] .tc32-nav-group:not(:first-child) {
+  border-color: var(--color-muted);
+}
+.ws-modern :is(.ws-brand small, .ws-navgroup > p, .ws-context small),
+.tc38-admin-shell
+  :is(.tc32-brand-label small, .tc32-nav-group h2, .tc32-account-label small, .tc32-console-crumb) {
+  color: var(--color-rule);
+}
+.ws-modern :is(.ws-brand b, .ws-context strong),
+.tc38-admin-shell :is(.tc32-brand-label, .tc32-console-crumb strong) {
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: normal;
+}
+.ws-modern .ws-brand-mark,
+.tc38-admin-shell .tc32-console-brand > span:first-child {
+  background: var(--color-footer);
+  border: 1px solid var(--color-muted);
+  color: var(--color-white);
+  border-radius: var(--workspace-control);
+  box-shadow: none;
+}
+.ws-modern .ws-sidebar .ws-navlink,
+.tc38-admin-shell :is(.tc32-nav-group a, .tc32-public-link) {
+  border-radius: var(--workspace-control);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    background-color 0.1s var(--workspace-hover),
+    color 0.1s var(--workspace-hover);
+}
+.ws-modern .ws-sidebar .ws-navlink:hover,
+.tc38-admin-shell :is(.tc32-nav-group a, .tc32-public-link):hover {
+  background: var(--color-stat, #232424);
+}
+.ws-modern .ws-sidebar .ws-navlink.is-active,
+.tc38-admin-shell .tc32-nav-group a[aria-current='page'],
+.tc38-admin-shell[data-collapsed='true'] .tc32-nav-group a[aria-current='page'] {
+  background: var(--color-cyan);
+  color: var(--color-black);
+  box-shadow: none;
+}
+.ws-modern .ws-sidebar .ws-unread,
+.tc38-admin-shell .tc32-nav-count,
+.ws-modern .ws-mobile-nav .ws-unread {
+  background: var(--color-mint);
+  color: var(--color-black);
+  border-radius: var(--workspace-control);
+}
+.ws-modern .ws-notify-dot {
+  background: var(--color-mint);
+  border-color: var(--color-black);
+}
+.ws-modern :is(.ws-icon-btn, .ws-tutor-logout),
+.tc38-admin-shell .tc32-nav-toggle {
+  background: var(--color-footer);
+  border-color: var(--color-muted);
+  color: var(--color-white);
+  border-radius: var(--workspace-control);
+  font-weight: 700;
+}
+.ws-modern :is(.ws-icon-btn, .ws-tutor-logout):is(:hover, [aria-expanded='true']),
+.tc38-admin-shell .tc32-nav-toggle:hover:not(:disabled),
+.tc38-admin-shell .tc32-nav-toggle[aria-expanded='true'] {
+  background: var(--color-cyan);
+  border-color: var(--color-cyan);
+  color: var(--color-black);
+}
+.ws-modern :is(.ws-avatar, .ws-search),
+.tc38-admin-shell .tc32-account-badge {
+  background: var(--color-footer);
+  color: var(--color-white);
+  border: 1px solid var(--color-muted);
+  border-radius: var(--workspace-control);
+}
+.ws-modern .ws-search input {
+  color: var(--color-white);
+}
+.ws-modern .ws-search input::placeholder {
+  color: var(--color-rule);
+}
+.ws-modern #tc-notification-popover {
+  color: var(--color-ink);
+  background: var(--tc-surface, #fff);
+  border-color: var(--color-rule);
+  border-radius: var(--workspace-card);
+}
+.ws-modern .ws-mobile-nav {
+  background: var(--color-black);
+  border-color: var(--color-muted);
+  box-shadow: none;
+}
+.ws-modern .ws-mobile-item {
+  background: transparent;
+  color: var(--color-white);
+  border-radius: var(--workspace-control);
+  font-weight: 700;
+}
+.ws-modern .ws-mobile-item.is-active {
+  background: var(--color-cyan);
+  color: var(--color-black);
+  box-shadow: none;
+}
+.ws-modern :is(.ws-backdrop),
+.tc38-admin-shell .tc32-admin-overlay {
+  background: #0008;
+}
+.tc38-admin-shell .tc32-admin-overlay {
+  inset: var(--workspace-topbar) 0 0;
+}
+@media (min-width: 64rem) {
+  :is(.ws-modern, .tc38-admin-shell) {
+    --workspace-topbar: 80px;
+  }
+  .ws-modern .ws-sidebar-head {
+    min-height: 79px;
+    align-items: center;
+  }
+  .ws-modern .ws-brand {
+    padding: 0 2px;
+  }
+  .tc38-admin-shell .tc-admin-sidebar.tc32-admin-sidebar {
+    border-color: var(--color-muted);
+  }
+  .tc38-admin-shell .tc32-console-brand,
+  .tc38-admin-shell[data-collapsed='true'] .tc32-console-brand {
+    min-height: 71px;
+  }
+}
+@media (max-width: 63.99rem) {
+  .tc38-admin-shell .tc-admin-sidebar.tc32-admin-sidebar {
+    top: var(--workspace-topbar);
+  }
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(.ws-topbar, .ws-sidebar, .ws-mobile-nav, .tc32-admin-toolbar, .tc32-admin-sidebar)
+  :where(a, button, input):focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.ws-modern .ws-content,
+.tc38-admin-shell .tc-admin-main.tc32-admin-main {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.ws-modern .ws-content {
+  gap: 16px;
+}
+.ws-modern :is(.ws-page-title, .ws-design-page-heading) {
+  border-bottom: 1px solid var(--color-rule);
+  padding-block: 8px 16px;
+}
+.ws-modern :is(.ws-page-title, .ws-design-page-heading) h1,
+.tc38-admin-shell .tc35-ad-header h1,
+:is(.ws-modern, .tc38-admin-shell) :is(.tc-work-heading h1, .tc32-finance-head h1, .tc-msg-top h1) {
+  color: var(--color-ink);
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.22;
+  letter-spacing: normal;
+  font-weight: 700;
+}
+.ws-modern .ws-page-title p:not(.ws-eyebrow),
+.tc38-admin-shell .tc35-ad-header span,
+:is(.ws-modern, .tc38-admin-shell) .tc-msg-top p {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+.ws-modern :is(.ws-eyebrow, .ov35-card-title span),
+.tc38-admin-shell .tc38-overview .tc35-ad-header p,
+:is(.ws-modern, .tc38-admin-shell) :is(.lw-kicker, .tc32-console-kicker, .tc-msg-top > div > span) {
+  color: var(--color-muted);
+  letter-spacing: normal;
+  font-weight: 700;
+}
+.ws-modern :is(.ws-section-title, .ws-next-title h2, .ws-weekbar h2),
+.tc38-admin-shell .tc35-ad-panel-head h2,
+:is(.ws-modern, .tc38-admin-shell)
+  :is(.tc38-evidence-heading h2, .tc38-card-title h3, .tc-msg-peer h2) {
+  font-weight: 700;
+  letter-spacing: normal;
+  color: var(--color-ink);
+}
+
+/* Flat white cards on an almost-white data canvas, no decorative art or gradients. */
+.ws-modern :is(.ws-panel, .ws-next, .ws-score, .ov35-panel, .ov35-metric),
+.tc38-admin-shell :is(.tc32-admin-card, .tc38-overview .tc35-ad-card),
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .tc-work-card,
+    .tc-work-loading,
+    .tc32-finance-head,
+    .tc32-payment-card,
+    .tc38-evidence-card,
+    .tc38-evidence-gallery
+  ) {
+  background: var(--tc-surface, #fff);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--workspace-card);
+  box-shadow: none;
+}
+.ws-modern .ws-design-panel {
+  padding: 16px;
+}
+@media (min-width: 48rem) {
+  .ws-modern .ws-design-panel {
+    padding: 24px;
+  }
+}
+.ws-modern .ws-dashboard-first .ws-next:is(.ws-next, .ov35-hero) {
+  background: var(--tc-surface, #fff) !important; /* Legacy hero skin used !important. */
+  border: 1px solid var(--color-rule) !important;
+  min-height: 0;
+}
+.ws-modern .ws-next :is(.ws-next-details, .ws-next-empty) {
+  max-width: none;
+}
+.ws-modern .ws-next .ws-next-title {
+  padding-inline-end: 0;
+}
+.ws-modern .ws-next h3 {
+  font-weight: 700;
+}
+.ws-modern .ws-dateblock {
+  border-color: var(--color-rule);
+  border-radius: var(--workspace-control);
+}
+.ws-modern .ws-dashboard-first :is(.ws-tool-icon, .ws-quick),
+.ws-modern :is(.ws-tool-icon, .ov35-icon),
+.tc38-admin-shell .tc38-overview .tc35-ad-queue-icon {
+  border-radius: var(--workspace-control);
+  color: var(--color-ink);
+}
+.ws-modern :is(.ws-tool-icon, .ov35-icon),
+.tc38-admin-shell .tc38-overview .tc35-ad-queue-icon {
+  background: var(--color-soft);
+}
+.ws-modern :is(.ws-quick, .ws-course) {
+  border-radius: var(--workspace-control);
+  border-color: var(--color-rule);
+}
+.ws-modern :is(.ws-quick, .ws-course, .ov35-metric):hover,
+.tc38-admin-shell .tc35-ad-queues > a:hover {
+  background: var(--color-muted-surface);
+  border-color: var(--color-muted);
+  color: var(--color-ink);
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.tc-work-heading, .tc-work-place, .tc-work-note) {
+  background: var(--color-soft);
+  border-color: var(--color-rule);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+.ws-modern :is(.ov35-metrics, .ov35-chart-grid),
+.tc38-admin-shell
+  :is(.tc35-ad-metrics, .tc35-ad-queues, .tc35-ad-lead, .tc35-ad-reports, .tc35-ad-secondary) {
+  gap: 16px;
+}
+.ws-modern .ov35-metric {
+  gap: 4px;
+  padding: 16px;
+}
+.ws-modern .ov35-metric strong,
+.ws-modern .ov35-card-title > strong,
+.tc38-admin-shell .tc38-overview :is(.tc35-ad-hero-number > strong, .tc35-ad-metric > strong) {
+  font-family: inherit;
+  font-size: clamp(22px, 2.65vw, 36px);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.08;
+}
+.ws-modern
+  :is(
+    .ov35-metric small,
+    .ov35-description,
+    .ov35-legend li small,
+    .ov35-bars b,
+    .ov35-bars span,
+    .ov35-donut small
+  ),
+.tc38-admin-shell :is(.tc35-ad-metric p, .tc35-ad-hero-number p, .tc35-ad-queues small) {
+  color: var(--color-muted);
+}
+.ws-modern .ov35-metric-top {
+  color: var(--color-ink);
+}
+.ws-modern .ov35-bar-track {
+  background: var(--color-soft);
+  border-color: var(--color-rule);
+}
+.ws-modern .ov35-bar-track i {
+  background: var(--color-ink);
+}
+.ws-modern .ov35-empty,
+.tc38-admin-shell .tc38-overview .tc35-ad-chart-summary {
+  border-radius: var(--workspace-control);
+  background: var(--color-soft);
+  border-color: var(--color-rule);
+  color: var(--color-muted);
+}
+.tc38-admin-shell .tc38-overview {
+  --ad-ink: var(--color-ink);
+  --ad-sub: var(--color-muted);
+  --ad-line: var(--color-rule);
+  --ad-blue: var(--color-ink);
+  --ad-wash: var(--color-soft);
+}
+.tc38-admin-shell .tc38-overview .tc35-ad-header {
+  padding-block: 8px 16px;
+  border-color: var(--color-rule);
+}
+.tc38-admin-shell .tc38-overview .tc35-ad-welcome {
+  background: var(--tc-surface, #fff);
+}
+.tc38-admin-shell .tc35-ad-welcome > div {
+  max-width: none;
+  padding: 16px;
+}
+.tc38-admin-shell .tc35-ad-welcome > div > p:nth-of-type(2) {
+  max-width: 35ch;
+}
+.tc38-admin-shell .tc38-overview .tc35-ad-welcome h2 {
+  color: var(--color-ink);
+  font-weight: 700;
+  letter-spacing: normal;
+}
+.tc38-admin-shell .tc35-ad-welcome :is(p, a span) {
+  color: var(--color-muted);
+  font-size: 13px;
+  letter-spacing: normal;
+}
+.tc38-admin-shell .tc35-ad-welcome-links a {
+  border-color: var(--color-rule);
+  border-radius: var(--workspace-control);
+}
+.tc38-admin-shell .tc35-ad-welcome-links a:hover {
+  background: var(--color-soft);
+  border-color: var(--color-muted);
+}
+.tc38-admin-shell .tc35-ad-welcome-links a strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.tc38-admin-shell :is(.tc35-ad-hero-number h2, .tc35-ad-metric h2, .tc35-ad-header p) {
+  color: var(--color-muted);
+  font-weight: 700;
+  letter-spacing: normal;
+}
+.tc38-admin-shell :is(.tc35-ad-gauge-caption, .tc35-ad-main-plot text) {
+  fill: var(--color-muted);
+}
+.tc38-admin-shell .tc38-overview .tc35-ad-gridline {
+  stroke: var(--color-rule);
+}
+.tc38-admin-shell
+  :is(
+    .tc35-ad-status ul,
+    .tc35-ad-quant-list li,
+    .tc35-ad-range-notice,
+    .tc35-ad-trend figcaption
+  ) {
+  color: var(--color-muted);
+}
+.tc38-admin-shell .tc35-ad-rail {
+  background: var(--color-rule);
+}
+.tc38-admin-shell :is(.tc35-ad-chart-details summary, .tc35-ad-range-notice button) {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+.tc38-admin-shell .tc35-ad-chart-targets button:focus-visible {
+  outline-color: var(--color-muted);
+  background: transparent;
+}
+@media (max-width: 599px) {
+  .ws-modern .ov35-metrics,
+  .tc38-admin-shell .tc35-ad-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ws-modern .ov35-metric,
+  .tc38-admin-shell .tc35-ad-metric {
+    padding-inline: 12px;
+  }
+}
+
+/* Main actions are mint rectangles; category pills alone stay fully rounded. */
+:is(.ws-modern, .tc38-admin-shell)
+  :is(.ws-btn, .tc32-console-button, .tc-btn, .tc35-ad-welcome-links a) {
+  border-radius: var(--workspace-control);
+  font-weight: 700;
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.ws-btn, .tc32-console-button, .tc-btn) {
+  transition:
+    background-color 0.5s var(--workspace-hover),
+    border-color 0.5s var(--workspace-hover);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .ws-btn.is-primary,
+    .tc32-console-button--primary,
+    .tc-btn.tc-btn-brand,
+    .tc-msg-send,
+    .tc-msg-mini-send
+  ) {
+  background: var(--color-mint);
+  color: var(--color-black);
+  border-color: var(--color-mint);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .ws-btn.is-primary,
+    .tc32-console-button--primary,
+    .tc-btn.tc-btn-brand,
+    .tc-msg-send,
+    .tc-msg-mini-send
+  ):hover:not(:disabled) {
+  background: var(--color-cyan);
+  color: var(--color-black);
+  border-color: var(--color-cyan);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(.ws-btn.is-primary, .tc32-console-button--primary, .ws-design-action) {
+  min-height: 48px;
+  padding-inline: 16px;
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .ws-btn:not(.is-primary),
+    .tc32-console-button:not(.tc32-console-button--primary, .tc32-console-button--danger),
+    .tc-btn.tc-btn-outline
+  ) {
+  background: var(--tc-surface, #fff);
+  color: var(--color-ink);
+  border-color: var(--color-rule);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .ws-btn:not(.is-primary),
+    .tc32-console-button:not(.tc32-console-button--primary, .tc32-console-button--danger),
+    .tc-btn.tc-btn-outline
+  ):hover:not(:disabled) {
+  background: var(--color-soft);
+  color: var(--color-ink);
+  border-color: var(--color-muted);
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.tc32-console-button--danger, .tc-work-danger) {
+  color: var(--color-white);
+  background: var(--color-footer);
+  border-color: var(--color-black);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(.tc32-console-button--danger, .tc-work-danger):hover:not(:disabled) {
+  color: var(--color-white);
+  background: var(--color-black);
+}
+.ws-modern .ws-design-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.ws-modern .ws-design-link {
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.13em;
+}
+:is(.ws-content, .tc32-admin-main)
+  :is(
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='hidden']),
+    textarea,
+    select
+  ):not(.sr-only) {
+  border-color: var(--color-rule);
+  border-radius: var(--workspace-control);
+  color: var(--color-ink);
+}
+.ws-modern .ws-design-field {
+  min-height: 42px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--color-rule);
+  background: var(--tc-surface, #fff);
+  font-size: 16px;
+}
+:is(.ws-content, .tc32-admin-main)
+  :where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+:is(.ws-content, .tc32-admin-main) :is(input[type='checkbox'], input[type='radio']) {
+  accent-color: var(--color-ink);
+}
+.ws-modern .ws-design-status {
+  display: inline-flex;
+  padding: 3px 8px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--workspace-control);
+  background: var(--color-soft);
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.ws-modern .ws-design-status[data-tone='selected'] {
+  background: var(--color-cyan);
+  border-color: var(--color-cyan);
+}
+.ws-modern .ws-design-status[data-tone='success'] {
+  background: var(--color-mint);
+  border-color: var(--color-mint);
+}
+.ws-modern .ws-design-status[data-tone='pending'] {
+  border-color: var(--color-muted);
+}
+
+/* Existing learning, calendar, finance and report surfaces. */
+:is(.ws-modern, .tc38-admin-shell) :is(.lw-workspace, .lw-finance, .lw-payment-card, .lw-calendar) {
+  --lw-ink: var(--color-ink);
+  --lw-action: var(--color-ink);
+  --lw-bg: var(--color-soft);
+  --lw-line: var(--color-rule);
+  --lw-muted: var(--color-muted);
+  --console-ink: var(--color-ink);
+  --console-muted: var(--color-muted);
+  --console-border: var(--color-rule);
+  --console-strong-border: var(--color-rule);
+  --console-accent: var(--color-ink);
+  --console-r: 8px;
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .lw-class-context,
+    .lw-journal-point,
+    .lw-service-card,
+    .lw-document,
+    .lw-detail-block,
+    .lw-payment-actions,
+    .ws-cal-command,
+    .ws-cal-agenda-day,
+    .lw-day-counts > div,
+    .lw-ledger-split .tc32-ledger-breakdown,
+    .tc32-ledger-operation
+  ) {
+  background: var(--color-soft);
+  border-color: var(--color-rule);
+  border-radius: var(--workspace-control);
+  color: var(--color-ink);
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.lw-journal-point.is-green, .lw-journal-point.is-amber) {
+  border-inline-start-color: var(--color-muted);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .lw-journal-task,
+    .lw-google-module,
+    .lw-finance .tc32-pay-table tr,
+    .lw-finance .tc32-finance-metrics > div
+  ) {
+  background: var(--tc-surface, #fff);
+  border-color: var(--color-rule);
+  box-shadow: none;
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .lw-day-counts span,
+    .tc32-finance-head p,
+    .tc32-payment-summary p,
+    .tc32-payment-summary small
+  ) {
+  color: var(--color-muted);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .ws-week-strip button,
+    .ws-notify-tabs button,
+    .ws-cal-modes button,
+    .tc-trust-views button,
+    .rd-lib-pill
+  ) {
+  border-radius: 100px;
+  border-color: var(--color-muted);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .ws-week-strip button,
+    .ws-notify-tabs button,
+    .lw-class-tabs .rd-lib-pill,
+    .ws-cal-modes button,
+    .ws-cal-agenda-day > button,
+    .ws-cal-timeline > div > button,
+    .tc-trust-views button
+  )[aria-pressed='true'] {
+  border-color: var(--color-cyan);
+  color: var(--color-black);
+  background: var(--color-cyan);
+}
+.ws-modern .ws-notify-row.is-new {
+  background: var(--color-soft);
+  border-inline-start-color: var(--color-cyan);
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.tc32-data-table, .tc32-pay-table) {
+  color: var(--color-ink);
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.tc32-data-table, .tc32-pay-table) thead th,
+:is(.ws-modern, .tc38-admin-shell) .tc32-ledger-cols,
+:is(.ws-modern, .tc38-admin-shell) .ws-cal-agenda-day > button:not([aria-pressed='true']) {
+  background: var(--color-muted-surface);
+  border-color: var(--color-rule);
+  color: var(--color-ink);
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.tc32-data-table, .tc32-pay-table) tbody tr:hover > *,
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .tc32-ledger-row > summary:hover,
+    .tc32-ledger-row[open] > summary,
+    .tc32-payment-disclosure:hover
+  ) {
+  background: var(--color-soft);
+  color: var(--color-ink);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .tc32-data-table th,
+    .tc32-data-table td,
+    .tc32-admin-card-head,
+    .tc32-pay-table th,
+    .tc32-pay-table td,
+    .tc32-ledger-details,
+    .tc32-payment-body
+  ) {
+  border-color: var(--color-rule);
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.tc32-payment-chevron, .tc32-ledger-expand)::before {
+  color: var(--color-ink);
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.tc32-detail-pill, .tc-msg-tag) {
+  border-radius: var(--workspace-control);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .tc32-tone-neutral,
+    .tc32-tone-warning,
+    .tc32-tone-danger,
+    .tc-msg-tag.is-pending,
+    .tc-msg-tag.is-rejected
+  ) {
+  background: var(--color-muted-surface);
+  color: var(--color-ink);
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.tc32-tone-info) {
+  background: var(--color-cyan);
+  color: var(--color-black);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(.tc32-tone-success, .tc-msg-tag.is-accepted, .tc-msg-tag.is-completed) {
+  background: var(--color-mint);
+  color: var(--color-black);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(
+    .tc38-evidence-privacy,
+    .tc38-evidence-placeholder,
+    .tc38-evidence-preview,
+    .tc38-evidence-preview img,
+    .tc38-evidence-item img,
+    .tc38-evidence-removed
+  ) {
+  background: var(--color-soft);
+  border-color: var(--color-rule);
+  color: var(--color-ink);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(.tc38-media-cover, .tc38-media-cover[data-kind='assessment']) {
+  background: var(--color-black);
+  color: var(--color-white);
+  letter-spacing: normal;
+  border-radius: var(--workspace-control);
+}
+:is(.ws-modern, .tc38-admin-shell)
+  :is(.tc-trust-hint, .tc-trust-confirm, .tc-trust-note, .tc-trust-evidence) {
+  background: var(--color-soft);
+  border-color: var(--color-rule);
+  color: var(--color-ink);
+  border-radius: var(--workspace-control);
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.tc-trust-meta, .tc-trust-evidence p) {
+  color: var(--color-muted);
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.tc-trust-meta dt, .tc-trust-link) {
+  color: var(--color-ink);
+}
+:is(.ws-modern, .tc38-admin-shell) :is(.tc-trust-case[data-trust-highlight='true']) {
+  outline-color: var(--color-cyan);
+}
+
+/* Messages remain readable at mobile widths and keep the original thread/composer behavior. */
+.ws-modern .tc-msg-shell {
+  --msg-blue: var(--color-ink);
+  --msg-teal: var(--color-mint);
+  --msg-line: var(--color-rule);
+  --msg-muted: var(--color-muted);
+  color: var(--color-ink);
+}
+.ws-modern .tc-msg-pane {
+  border-radius: var(--workspace-card);
+  box-shadow: none;
+}
+.ws-modern
+  :is(
+    .tc-msg-top nav,
+    .tc-msg-search,
+    .tc-msg-thread-head .tc-msg-more summary,
+    .tc-msg-more > div,
+    .tc-msg-compose-form textarea,
+    .tc-msg-icon-button,
+    .tc-msg-back
+  ) {
+  border-radius: var(--workspace-control);
+  box-shadow: none;
+  border-color: var(--color-rule);
+  color: var(--color-ink);
+  background: var(--tc-surface, #fff);
+}
+.ws-modern :is(.tc-msg-top nav a, .tc-msg-roster-row) {
+  color: var(--color-ink);
+  font-weight: 700;
+  border-radius: var(--workspace-control);
+  box-shadow: none;
+}
+.ws-modern :is(.tc-msg-top nav a, .tc-msg-roster-row)[aria-current] {
+  background: var(--color-cyan);
+  border-color: var(--color-cyan);
+  box-shadow: none;
+}
+.ws-modern :is(.tc-msg-roster-head, .tc-msg-history, .tc-msg-idle, .tc-msg-file-draft) {
+  background: var(--color-soft);
+  color: var(--color-ink);
+}
+.ws-modern :is(.tc-msg-unread) {
+  background: var(--color-mint);
+  color: var(--color-black);
+  border-radius: var(--workspace-control);
+}
+.ws-modern .tc-msg-bubble {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--workspace-control);
+}
+.ws-modern .tc-msg-row.is-own .tc-msg-bubble {
+  background: var(--color-muted-surface);
+  border-color: var(--color-rule);
+  color: var(--color-ink);
+  border-radius: var(--workspace-control);
+}
+.ws-modern
+  :is(
+    .tc-msg-file,
+    .tc-msg-profile,
+    .tc-msg-avatar,
+    .tc-msg-row.is-own .tc-msg-file,
+    .tc-msg-bubble-meta .tc-trust-message
+  ) {
+  color: var(--color-ink);
+}
+.ws-modern .tc-msg-avatar {
+  background: var(
+    --color-muted-surface
+  ) !important; /* Existing avatar style attributes used a per-name palette. */
+}
+.ws-modern
+  :is(
+    .tc-msg-bubble-meta,
+    .tc-msg-row.is-own .tc-msg-bubble-meta,
+    .tc-msg-peer p,
+    .tc-msg-day,
+    .tc-msg-safety
+  ) {
+  color: var(--color-muted);
+}
+.ws-modern .tc-msg-roster-row:not([aria-current]):hover,
+.ws-modern .tc-msg-bubble-meta .tc-trust-message:hover {
+  background: var(--color-muted-surface);
+  color: var(--color-ink);
+}
+.ws-modern :is(.tc-msg-send, .tc-msg-mini-send) {
+  border-radius: var(--workspace-control);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.ws-modern, .tc38-admin-shell)
+    :is(.ws-navlink, .tc32-nav-group a, .tc32-public-link, .ws-btn, .tc32-console-button, .tc-btn) {
+    transition: none;
+  }
+}
+.ws-modern #tc-notification-popover {
+  box-shadow: none;
+}
+:is(.ws-content, .tc32-admin-main) :is([role='alert'], .tc-danger) {
+  color: var(--color-ink);
+}
+:is(.ws-content, .tc32-admin-main) [role='alert']:not(.sr-only) {
+  border-inline-start: 3px solid var(--color-muted);
+}
+:is(.ws-content, .tc32-admin-main)
+  :is(.tc32-stat, .tc32-queue, .tc32-payment-summary, .tc32-ledger-row)
+  :is(strong, b) {
+  letter-spacing: normal;
+}
+.ws-modern .ws-btn.ws-design-danger {
+  background: var(--color-footer);
+  color: var(--color-white);
+  border-color: var(--color-black);
+}
+.ws-modern .ws-btn.ws-design-danger:hover:not(:disabled) {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+@media (max-width: 40rem) {
+  .ws-modern #tc-notification-popover {
+    position: fixed;
+    inset: calc(var(--workspace-topbar) + 8px) 12px auto;
+    width: auto;
+    margin: 0;
+  }
+}
