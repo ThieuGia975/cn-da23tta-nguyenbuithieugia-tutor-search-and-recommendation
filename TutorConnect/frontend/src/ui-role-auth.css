@@ -1,0 +1,77 @@
+.tc-auth-portal-list,
+.tc-social-entry,
+.tc-social-link-form {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.tc-auth-portal-list a {
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+}
+.tc-auth-portal-list small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.tc-auth-choice-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-block: 12px;
+  font-size: 14px;
+}
+.tc-auth-choice-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tc-social-entry {
+  padding-top: 16px;
+  margin-top: 20px;
+  border-top: 1px solid var(--color-rule);
+}
+.tc-social-entry h2,
+.tc-social-profile h2 {
+  font-size: 20px;
+}
+.tc-social-entry p,
+.tc-social-profile p {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.tc-social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tc-social-buttons small {
+  font-weight: 400;
+  font-size: 11px;
+}
+.tc-social-terms {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  font-size: 14px;
+}
+.tc-social-terms input {
+  margin-top: 3px;
+}
+.tc-social-terms a {
+  text-decoration: underline;
+}
+.tc-social-profile {
+  display: grid;
+  gap: 12px;
+}
+.tc-social-link-form {
+  max-width: 32rem;
+}
+.tc-payment-availability {
+  color: var(--color-ink);
+  line-height: 1.5;
+  font-size: 14px;
+}
