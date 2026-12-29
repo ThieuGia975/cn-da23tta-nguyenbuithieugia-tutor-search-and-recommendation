@@ -8,13 +8,21 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: COOKIE_SECURE
-        value: "true"
+        value: 'true'
+      - key: AUTH_MODE
+        value: public
+      - key: ACCOUNT_SECURITY_KEY
+        sync: false
+      - key: APP_BASE_URL
+        sync: false
+      - key: DEMO_SEED_V3
+        value: 'false'
       - key: TRUST_PROXY
-        value: "1"
+        value: '1'
       - key: DB_HOST
         sync: false
       - key: DB_PORT
-        value: "3306"
+        value: '3306'
       - key: DB_USER
         sync: false
       - key: DB_PASSWORD
