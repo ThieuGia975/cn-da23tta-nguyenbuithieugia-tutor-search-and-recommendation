@@ -1,0 +1,52 @@
+name: tutorconnect-demo100
+services:
+  web:
+    build: .
+    ports:
+      - '127.0.0.1:${TC100_PORT:-8187}:3000'
+    environment:
+      PORT: 3000
+      TZ: Asia/Ho_Chi_Minh
+      DB_HOST: db
+      DB_USER: tc100
+      DB_PASSWORD: ${TC100_DB_PASSWORD:?Run START-DEMO100.ps1}
+      DB_NAME: tutorconnect_demo100
+      JWT_SECRET: ${TC100_JWT:?Run START-DEMO100.ps1}
+      APP_BASE_URL: http://localhost:${TC100_PORT:-8187}
+      COOKIE_SECURE: 'false'
+      PAYMENT_MODE: demo
+      TC_DEMO100: 'yes'
+      DEMO_SEED_V3: 'false'
+      PRIVATE_OBJECT_DIR: /app/private-objects
+      REMINDERS_ENABLED: 'false'
+    volumes:
+      - demo100_objects:/app/private-objects
+      - ./database/demo100.mjs:/opt/tc100/demo100.mjs:ro
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.4
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      MYSQL_DATABASE: tutorconnect_demo100
+      MYSQL_USER: tc100
+      MYSQL_PASSWORD: ${TC100_DB_PASSWORD:?Run START-DEMO100.ps1}
+      MYSQL_ROOT_PASSWORD: ${TC100_ROOT_PASSWORD:?Run START-DEMO100.ps1}
+    volumes:
+      - demo100_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=TCP -h127.0.0.1 -u "$$MYSQL_USER" "$$MYSQL_DATABASE" -Nse ''SELECT COUNT(*) FROM profile_images'' >/dev/null',
+        ]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+      start_period: 20s
+volumes:
+  demo100_data:
+  demo100_objects:
