@@ -1,72 +1,110 @@
-# TutorConnect v2.2
-**Hệ thống web hỗ trợ tìm kiếm, gợi ý và đặt lịch gia sư.** Đây là bản chuyển mã nguồn từ PHP sang TypeScript; PHP không còn là môi trường chạy. Giao diện React dựng lại bố cục đã duyệt: trang chủ xanh dương–cam, tìm kiếm/gợi ý xanh lục, hồ sơ gia sư tông tím, khu học sinh, khu gia sư và quản trị có thanh điều hướng riêng. Các khu vực tự điều chỉnh trên trình duyệt điện thoại, không phải ứng dụng cài từ app store.
+# LearnBridge v4.9.2 · Quản lý bài tập, hoàn thiện giao diện và nghiên cứu
 
-**Nâng cấp từ v2 hoặc v2.1?** Đọc [hướng dẫn cập nhật v2.2 và giữ database](docs/NANG-CAP-V2.2.md). Bản này không yêu cầu khởi tạo lại dữ liệu. [Tính năng v2.1](docs/NANG-CAP-V2.1.md) vẫn còn.
+LearnBridge (tên cũ TutorConnect) hỗ trợ tìm kiếm, gợi ý và đặt lịch học gia sư. Bản v4.4 bổ sung lọc cộng tác theo gia sư và giữ kênh xác nhận học phí mô phỏng từ v4.3. Xem [cách bật và trình diễn](docs/LOC-CONG-TAC.md). Giao diện thống nhất theo Headspace, sử dụng ảnh stock giáo dục lưu cục bộ, hỗ trợ chế độ sáng và tối. Bổ sung thu hồi tin nhắn, tách cổng học viên/phụ huynh, gia sư, quản trị và hỗ trợ Google/Facebook khi cấu hình. Lịch học, tài khoản và thanh toán thử hiện có được giữ lại.
 
-## 1. Chạy trên Windows
-1. Giải nén ZIP. Mở **Docker Desktop**, đợi Docker Engine chạy.
-2. Mở thư mục `TutorConnect` trong File Explorer, nơi có `compose.yaml`. Gõ `powershell` vào thanh địa chỉ và nhấn Enter.
-3. Chạy:
-   ```powershell
-   Test-Path .\compose.yaml
-   powershell -ExecutionPolicy Bypass -File .\run-windows.ps1
-   ```
-   Lệnh đầu phải trả `True`. Trình chạy tạo `.env` với mật khẩu và JWT secret mới nếu chưa có, rồi build và khởi động. Không sửa cài đặt PowerShell vĩnh viễn.
-4. Mở **http://localhost:8080**. Xem trạng thái bằng `docker compose ps`. Kiểm tra API bằng `Invoke-RestMethod http://localhost:8080/api/health`.
+- Người dùng: http://localhost:8080/login → chọn học sinh/phụ huynh hoặc gia sư. Admin: http://127.0.0.1:8080/admin/login. Hai địa chỉ dùng chung hệ thống/port, phiên quản trị tách riêng.
+- [Kết quả kiểm thử bảo mật v4.6](docs/KIEM-THU-BAO-MAT.md): 25 nhóm kiểm tra XSS, clickjacking và xác thực trên dữ liệu demo.
+- Đăng nhập mạng xã hội dành cho học viên/phụ huynh và gia sư. Quản trị dùng email/mật khẩu và xác thực hai bước theo chế độ bảo mật. Xem [cấu hình Google và Facebook](docs/DANG-NHAP-XA-HOI.md).
+- [Thu hồi tin nhắn](docs/THU-HOI-TIN-NHAN.md) áp dụng cho tin nhắn riêng, tin theo buổi học và nhóm học. Không xóa được bản sao người nhận đã lưu.
+- Thẻ học phí giải thích vì sao chưa thể thanh toán. Mã nhận và số tiền vẫn là mô phỏng, không chuyển tiền thật.
 
-**Chạy thủ công:** `Copy-Item .env.example .env`; sửa các bí mật trong `.env`; chạy `docker compose config --quiet` sau đó `docker compose up --build -d`. Không commit `.env`. Nếu cổng 8080 đang bị bản PHP dùng, đổi `WEB_PORT=8081` trong `.env`, rồi mở `http://localhost:8081`.
+## Bài tập và chấm bài v4.9.2
 
-**Thêm dịch vụ Python (tùy chọn):** `powershell -ExecutionPolicy Bypass -File .\run-windows.ps1 -Python`. Khởi động không có cờ này sẽ dùng dịch vụ TypeScript. Python không được công khai ra Internet và không có tài khoản kết nối MySQL. Nếu Python ngừng hoạt động, Express vẫn trả kết quả TypeScript. Có thể xem trạng thái qua `docker compose --profile python ps`.
+- Học sinh/phụ huynh nộp tệp hoặc câu trả lời trong nhật ký và mục Bài tập của tôi. Gia sư đính kèm đề và quản lý theo môn, người học, trạng thái; chấm, nhận xét, yêu cầu nộp lại.
+- Thông báo dẫn tới đúng bài; tiến độ hiển thị điểm bài tập riêng với điểm buổi học. Tệp lưu kho mã hóa và chỉ thành viên buổi học tải được.
+- [Hướng dẫn nghiệp vụ, API và giới hạn](docs/QUAN-LY-BAI-TAP-V492.md). Bảng homework_details tự tạo khi chạy server; giữ nguyên schema/seed gốc và dữ liệu đang có.
 
-| Vai trò demo | Email | Mật khẩu |
-|---|---|---|
-| Học sinh | `lananh@giasu.local` | `password` |
-| Gia sư | `triet@giasu.local` | `password` |
-| Quản trị | `admin@giasu.local` | `password` |
+## Bản vá giao diện v4.9.1
 
-Tài khoản trên là **dữ liệu demo**, không dùng cho môi trường công khai. Lần đăng nhập đầu, mật khẩu mẫu tương thích bcrypt từ bản PHP được băm lại bằng Argon2id. Tài khoản tạo mới dùng Argon2id ngay.
+- Biểu đồ tuần/tháng và điểm theo ngày: nhãn ngày/năm tách dòng, cột có chiều rộng tối thiểu, chỉ cuộn ngang trong khung biểu đồ.
+- Trang đăng nhập/đăng ký: ảnh nằm sát nội dung giới thiệu, có khoảng đệm đều; form vẫn ưu tiên trên màn hình nhỏ.
+- Thẻ gia sư có viền và vùng ảnh tách biệt, bố cục nhất quán sáng/tối. Không đổi nghiệp vụ, thuật toán hay dữ liệu.
 
-## 2. Chức năng theo vai trò
-| Người dùng | Chức năng |
-|---|---|
-| Khách | Tìm kiếm theo tên/môn; lọc theo cấp, khu vực, giờ học trực tuyến/trực tiếp, kinh nghiệm, đánh giá và học phí; sắp xếp và phân trang; xem hồ sơ công khai, đánh giá, lịch rảnh; dùng trợ lý tìm gia sư không cần API key. |
-| Học sinh / phụ huynh dùng tài khoản học sinh | Cập nhật mục tiêu, môn/lớp, thời gian rảnh, khu vực, ngân sách; tải ảnh đại diện; nhận gợi ý có điểm và lý do; lưu gia sư; đặt lịch ngày/giờ; xem lịch; nhắn tin theo yêu cầu; đọc thông báo; hủy trước giờ học và đánh giá sau khi hoàn thành. |
-| Gia sư | Đăng ký, sửa hồ sơ chuyên môn, ảnh, học phí, môn, cấp và lịch rảnh hằng tuần; theo dõi duyệt; nhận/từ chối yêu cầu, xác nhận hoàn thành; xem lịch, trao đổi và nhận thông báo. |
-| Quản trị | Thống kê yêu cầu theo tháng, duyệt hồ sơ, quản lý trạng thái tài khoản, danh mục môn/lớp, xem yêu cầu và ẩn/hiện đánh giá. Không truy cập nội dung tin nhắn của học sinh/gia sư từ trang quản trị. |
+## Nâng cấp chuyên ngành CNTT (v4.9)
 
-**Phần bổ sung lớn so với bản PHP:** lịch có ngày/giờ cụ thể, giữ khung giờ để tránh trùng, lịch tháng theo ngày đã đặt, hộp thư theo từng yêu cầu, chuông thông báo, trợ lý dạng hội thoại theo tiêu chí, mục tiêu học trong hồ sơ và dịch vụ gợi ý Python tùy chọn. Bản v2.2 bổ sung lịch cá nhân, chuông thông báo và thanh toán học phí thử nghiệm. Hệ thống không thu tiền thật, không tích hợp video call, email/SMS hoặc mô hình ngôn ngữ bên ngoài. Trợ lý đọc tiêu chí từ câu tiếng Việt, không phải AI tạo sinh; gợi ý Python dùng so khớp hồ sơ và TF-IDF, không giả lập đánh giá hay điểm số.
+- Tách **TutorCandidateRepository** và **RecommendationEngine**, áp dụng Strategy qua interface, sử dụng thành phần xếp hạng thuần cho thực nghiệm và kiểm thử; tối ưu ghép dữ liệu danh mục.
+- Điều chỉnh mức ưu tiên lịch sử theo số hồ sơ làm mốc, bảo toàn điều kiện bắt buộc, ngưỡng cộng tác và quyền đồng ý. Trang Gợi ý có chế độ chỉ theo tiêu chí để đối chiếu và giải thích từng thành phần điểm.
+- [Phòng thực nghiệm](research/README.md) chạy offline, xuất dữ liệu giả lập, Precision/Recall/NDCG@3/5/10, HitRate, Coverage, phân tổ warm/cold và chênh lệch paired bootstrap.
+- [Hồ sơ nghiên cứu và kết quả v4.9](docs/NGHIEN-CUU-V49.md), [kiểm thử và kịch bản bảo vệ](docs/KIEM-THU-V49.md). Sơ đồ Draw.io cập nhật các mô-đun liên quan trong docs/v49-evidence.
+- Không đổi schema/seed, port 8080, định danh kỹ thuật, dữ liệu đang lưu hay giao diện đã chốt. Không giả định dữ liệu mô phỏng là kết quả người dùng thật.
 
-## 3. Quy tắc đặt lịch và bảo mật
-- Gia sư công bố buổi rảnh theo tuần. Mỗi giờ bắt đầu biểu diễn một buổi 60 phút (giờ Việt Nam). Học sinh chỉ đặt trong các giờ còn trống, trong 90 ngày tới. Giờ trống không phải lịch dạy đã xác nhận.
-- `pending → accepted → completed`; gia sư có thể từ chối khi chờ. Học sinh hoặc gia sư có thể hủy khi đang chờ/đã nhận, trước giờ bắt đầu. Chỉ gia sư xác nhận hoàn thành sau giờ kết thúc. Yêu cầu cũ chưa có ngày được giữ nguyên và hiển thị chưa có giờ.
-- Yêu cầu chờ/đã nhận giữ chỗ của gia sư và học sinh. Giao dịch MySQL khóa bản ghi theo gia sư và học sinh trước khi kiểm tra, ngăn hai yêu cầu cùng giờ kể cả khi gửi đồng thời. Hủy/từ chối giải phóng giờ. Buổi đã hoàn thành chỉ nhận một đánh giá từ chính học sinh.
-- JWT 2 giờ dùng cookie HttpOnly, SameSite=Lax; không lưu token trong localStorage. Cookie Secure khi chạy HTTPS. API kiểm tra vai trò và quyền sở hữu lúc truy cập. Mật khẩu băm Argon2id, không lưu dạng rõ. MySQL không mở cổng ra máy chủ theo Compose mặc định.
-- JPEG/PNG/WebP tối đa 512 KiB. Ảnh gia sư đã duyệt có thể xem công khai; ảnh tài khoản riêng chỉ chủ tài khoản xem được. Tin nhắn chỉ hai người của yêu cầu có quyền đọc/ghi.
+## Thương hiệu LearnBridge (v4.8)
 
-## 4. Thuật toán gợi ý và phần OOP
-- Không có tiêu chí: xếp hạng phổ biến dựa trên lượt xem và đánh giá có hiệu chỉnh theo số lượng đánh giá.
-- Có tiêu chí hoặc hồ sơ học sinh: lọc môn/hình thức đã chọn, sau đó tính tổng có trọng số cho môn, cấp, khu vực, học phí, lịch rảnh, mục tiêu, đánh giá và kinh nghiệm. Chỉ tính trọng số của các tiêu chí được cung cấp, cộng điểm chất lượng. Ngân sách là tiêu chí xếp hạng; dùng bộ lọc học phí tối đa nếu cần giới hạn cứng.
-- Lịch rảnh dùng các cặp ngày–buổi. Văn bản mục tiêu dùng từ khóa (TypeScript), hoặc TF-IDF/cosine (Python). Gợi ý trả điểm và lý do từ dữ liệu thực. Có thể sử dụng môn gia sư từng lưu/xem làm tín hiệu khi thiếu môn trong hồ sơ.
-- Hai chiến lược TypeScript và ranh giới dịch vụ Python được mô tả chi tiết trong [tài liệu thiết kế](docs/THIET-KE-VA-KIEM-THU.md). Xem [hợp đồng API](API.md).
+Tên hiển thị, biểu tượng, tiêu đề trình duyệt, PWA, thông báo hệ thống và thư xác thực được cập nhật. Giữ nguyên thư mục kỹ thuật `TutorConnect`, dự án Compose `tutorconnect-v37`, tên CSDL, các volume, khóa bí mật và định danh phiên để tương thích với dữ liệu hiện có. Danh sách Google Tasks và thư mục Drive đã liên kết vẫn được dùng lại; tên mới áp dụng cho tài nguyên mới. Không đổi tên đề tài chính thức trong báo cáo.
 
-## 5. Cấu trúc thư mục
-```text
-TutorConnect/
-  frontend/           React, Vite, TypeScript, Tailwind CSS
-  backend/src/        Express, mô hình OOP, xác thực và truy cập MySQL
-  backend/test/       Kiểm thử lớp nghiệp vụ TypeScript
-  recommender/        FastAPI, scikit-learn, kiểm thử Python
-  database/           Schema, nâng cấp schema và dữ liệu demo
-  tests/smoke.py      Kiểm thử API trên bản demo sạch
-  docs/               Kiến trúc, kiểm thử và hướng dẫn nâng cấp
-  Dockerfile          Build giao diện và API vào cùng image
-  compose.yaml        Chạy web + MySQL + Python tùy chọn
-  run-windows.ps1     Khởi động nhanh bằng PowerShell
-  render.yaml        Cấu hình tham khảo để deploy web trên Render
+## Tiến độ & kết quả học tập (v4.8)
+
+Học sinh/phụ huynh chọn đúng người học và môn, xem tiến độ buổi học, bài tập, điểm, biểu đồ tuần/tháng và mục tiêu cá nhân; đánh dấu từng bài trong khóa học đã đăng ký, in hoặc lưu PDF theo bộ lọc. Gia sư ghi và sửa đánh giá của buổi đã hoàn thành do mình dạy. Điểm nhập thủ công, không tự chấm nội dung ngoài hệ thống. Các bảng mở rộng tự được tạo khi khởi động; không cần chạy lại seed. Xem [hướng dẫn và cách tính](docs/TIEN-DO-KET-QUA-HOC-TAP.md), [thương hiệu mới](docs/THUONG-HIEU-LEARNBRIDGE.md).
+
+## Cài đặt tài khoản và bảo mật (v4.7)
+
+Từ thanh điều hướng tài khoản chọn **Cài đặt tài khoản**. Trang này có thông tin cá nhân, đổi mật khẩu, MFA TOTP, mã khôi phục dùng một lần, thu hồi phiên cũ và nhật ký. Mặc định AUTH_MODE=local: không bắt buộc đổi mật khẩu hay bật 2FA. Chế độ public bắt buộc admin đã đổi mật khẩu và bật 2FA, cookie Secure, HTTPS và khóa bảo mật riêng. Xác minh/đổi email và khôi phục mật khẩu học viên/gia sư cần dịch vụ email được cấu hình. Xem [hướng dẫn cụ thể](docs/CAI-DAT-TAI-KHOAN-VA-2FA.md) và [nguồn ảnh](docs/NGUON-ANH.md).
+
+## Học liệu ảnh và video (v4.5)
+
+Gia sư tải tệp từ thiết bị, xem trước, gửi duyệt; học viên xem nội dung đúng quyền theo môn/lớp. Ảnh JPEG/PNG/WebP ≤ 5 MiB, video MP4/WebM ≤ 25 MiB. Liên kết video cũ vẫn dùng được. Xem [hướng dẫn và kiến trúc lưu trữ](docs/TAI-TEP-HOC-LIEU.md).
+
+## Chạy trên Windows · cổng 8080
+
+Đã có bản TutorConnect hoặc LearnBridge: cập nhật vào **thư mục TutorConnect đang chạy**, giữ nguyên `.env` và volume. Cập nhật mã nguồn, cả package.json/package-lock.json của backend, tài nguyên frontend và các biến môi trường mới trong Compose. Xem START-HERE.txt ở thư mục giải nén.
+
+Mở Docker Desktop, mở PowerShell cạnh `compose.yaml` và chạy từng lệnh:
+
+```powershell
+Test-Path .\compose.yaml
 ```
 
-## 6. Phát triển và lỗi thường gặp
-- `docker compose logs -f web db` xem lỗi khởi động. `docker compose stop` dừng mà không xóa dữ liệu. **Không chạy `docker compose down -v`** nếu còn dữ liệu cần giữ.
-- Chạy test TypeScript: vào `backend`, `npm ci`, `npm test`. Build giao diện: vào `frontend`, `npm ci`, `npm run build`. Yêu cầu Node.js 22 trở lên. Vite ở chế độ dev chuyển `/api` về localhost:3000; có thể chạy từng phần khi đã cấu hình MySQL và JWT.
-- `python tests/smoke.py` sau khi web chạy với bộ seed demo. Bài test tạo tài khoản, yêu cầu và thông báo thử; chỉ chạy với DB demo. `TC_URL` đổi URL (mặc định localhost:8080). CI hay chạy trên port khác chỉ cần đặt biến này.
-- Muốn đưa lên Internet, dùng bản build cùng một tên miền (Render chẳng hạn) và MySQL có lưu trữ lâu dài. Không dùng seed có tài khoản mẫu cho web công khai. Xem thêm [triển khai và chuyển dữ liệu](docs/TRIEN-KHAI-VA-CHUYEN-DU-LIEU.md). Chưa có website cloud được xuất bản từ ZIP này.
+Khi kết quả là `True`:
+
+```powershell
+docker compose up -d --build
+```
+
+Mở **http://localhost:8080**. Không chạy thêm một bản khác, không dùng `docker compose down -v` và không nạp lại `database/schema.sql và database/seed.sql` vào dữ liệu cũ. Nếu Windows vẫn hiển thị giao diện cũ sau khi build xong, tải lại trang bằng **Ctrl + F5**.
+
+Chỉ khi cài mới mà chưa có cấu hình/dữ liệu, dùng `powershell -ExecutionPolicy Bypass -File .\run-windows.ps1` trong thư mục có `compose.yaml`. Tài khoản mẫu để chạy riêng trên máy: `lananh@giasu.local`, `triet@giasu.local`, `admin@giasu.local`, mật khẩu mẫu `password` khi DB mới. Tài khoản hiện có giữ mật khẩu cũ.
+
+## Khóa học, nhóm học và thanh toán thử
+
+Hướng dẫn hai vai và kiểm tra doanh thu: [Gia sư xác nhận học phí thử nghiệm](docs/GIA-SU-XAC-NHAN-HOC-PHI.md).
+
+- Gia sư có thể mở khóa học có nhiều bài, gửi quản trị duyệt và tạo nhóm theo môn hoặc khóa học.
+- Học sinh ghi danh để mở nội dung riêng, nhận lời mời nhóm, trao đổi trực tiếp và xem tài liệu/bài tập.
+- Thanh toán chuyển khoản dùng mã mô phỏng và số tiền cố định. Không có tài khoản ngân hàng thật, không thu tiền thật.
+- Xem [cách trình diễn và giới hạn](docs/KHOA-HOC-VA-NHOM-HOC.md).
+
+## Phân quyền quản trị
+
+Mở **Quản trị → Tài khoản & an toàn → Phân quyền quản trị** bằng tài khoản cấp cao. Có thể thêm, tìm, lọc, đổi quyền, tạm ngưng hoặc khôi phục quản trị viên chuyên trách. Các thay đổi cần lý do và xác nhận, được ghi vào nhật ký. Tài khoản cấp cao được bảo vệ; thay đổi quyền không xóa tài khoản, dữ liệu hoặc tài liệu. Quản trị viên chuyên trách cần đăng nhập lại sau khi quyền đổi.
+
+## Thiết kế
+
+- Theo [Headspace design.md được cung cấp](docs/DESIGN-HEADSPACE.md): xanh #0061ef, vàng #ffce00, hồng #ffa1cc, nền giấy ấm, chữ charcoal #2d2c2b, font Lato và fallback tiếng Việt. Minh họa SVG tự thiết kế, không dùng logo/tuyên bố của Headspace.
+- Trang chủ có hai vùng tìm gia sư và trở thành gia sư, chọn mục tiêu, sân khấu tính năng, học liệu, nhận xét, FAQ, lời mời hành động. Các trang chức năng và dashboard giữ luồng nghiệp vụ, đồng nhất token; sáng/tối, thanh bên thu gọn và responsive.
+
+## Cấu trúc
+
+| Tệp / thư mục | Mục đích |
+|---|---|
+| `frontend/` | React, Vite, TypeScript, Tailwind; giao diện web |
+| `backend/` | Node.js, Express, TypeScript; API, nghiệp vụ, JWT, Argon2id/bcrypt |
+| `database/schema.sql` | Cấu trúc nền MySQL: bảng, cột, khóa chính/ngoại và ràng buộc |
+| `database/seed.sql` | Dữ liệu khởi đầu, dữ liệu mẫu và dữ liệu biểu đồ của bản thường |
+| `database/demo100.mjs` | Nạp thêm Demo100 với quan hệ giữa các bảng và tệp mẫu được mã hóa |
+| `recommender/` | Python, FastAPI, scikit-learn tùy chọn; mặc định dùng bộ gợi ý TypeScript |
+| `tests/`, `backend/test/` | Kiểm thử nghiệp vụ, API và trình duyệt |
+| `docs/`, `API.md` | Vận hành, nghiệp vụ, tích hợp Google, hợp đồng API |
+| `scripts/backup.mjs` | Sao lưu CSDL và kho tệp riêng có mã hóa |
+| `compose.yaml`, `compose.demo100.yaml` | Hai cấu hình Docker tách riêng để không trộn dữ liệu |
+
+Docker nạp `schema.sql` trước, `seed.sql` sau khi MySQL khởi tạo **volume mới**; các bảng và cột mở rộng vẫn do backend quản lý. Không nhập lại hai tệp SQL vào cơ sở dữ liệu đã có. Không gộp các bảng MySQL hoặc thay đổi quan hệ giữa chúng. `demo100.mjs` vẫn nạp giao dịch nguyên khối, không nạp trùng khi chạy lại và chỉ chạy với schema demo đúng tên. Bảng danh mục giữ số dòng hợp lý; không phải mọi bảng đều có đúng 100 bản ghi.
+
+- [Kịch bản demo, nghiệp vụ và kiểm thử](docs/NGHIEP-VU.md)
+- [Cập nhật, lỗi thường gặp, sao lưu/phục hồi](docs/VAN-HANH.md)
+- [Google Workspace (tùy chọn)](docs/GOOGLE-TICH-HOP.md)
+- [Hợp đồng API](API.md)
+
+Không đưa bản demo cùng các tài khoản mẫu lên mạng công khai. Thanh toán mặc định là mô phỏng. Các ảnh chụp cũ và tài liệu theo từng bản phát hành vẫn có trong ZIP v3.8 trước.
+
+### Báo cáo vi phạm và khóa tài khoản (v3.9.3)
+Người dùng có thể báo cáo hồ sơ gia sư, đối tác trong buổi học hoặc một tin nhắn cụ thể. Quản trị viên có quyền An toàn xác minh trước khi cảnh cáo/khóa. Mời xem [cách cập nhật và trình diễn](docs/BAO-CAO-VI-PHAM.md).
