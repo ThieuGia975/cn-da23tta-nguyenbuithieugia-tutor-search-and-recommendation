@@ -1,0 +1,17 @@
+LEARNBRIDGE v4.9 – NÂNG CẤP NGHIÊN CỨU CHUYÊN NGÀNH CNTT
+
+Cập nhật v4.8:
+1. Sao lưu mã nguồn, CSDL, private_objects và khóa mã hóa/biến môi trường đang dùng.
+2. Giải nén ZIP vào thư mục tạm. Xác định đúng thư mục TutorConnect đang chạy ở localhost:8080; không chạy song song hai phiên bản.
+3. Sao chép mã nguồn mới vào thư mục đó, giữ .env cá nhân, tên Compose project, DB, volume, cổng và cấu hình riêng. Không đổi khóa JWT/ACCOUNT_SECURITY_KEY nếu có TOTP. Không chạy lại seed.sql/schema.sql trên DB đang dùng.
+4. Mở Docker Desktop và mở PowerShell cạnh compose.yaml:
+   Test-Path .\compose.yaml
+   docker compose up -d --build
+   docker compose ps
+5. Ctrl+F5, truy cập http://localhost:8080/login hoặc http://127.0.0.1:8080/admin/login.
+6. Vào Gợi ý gia sư: chọn cách xếp hạng, gửi nhu cầu, mở “Vì sao xếp hạng này?”.
+7. Tài liệu nghiên cứu: TutorConnect/research/README.md và TutorConnect/docs/NGHIEN-CUU-V49.md. Bộ thực nghiệm chạy bằng Node.js, không cần DB và không đòi hỏi dịch vụ ngoài.
+
+Không xóa volume hoặc dùng docker compose down -v.
+Cài mới (chỉ nếu chưa có .env và DB): Copy-Item .\.env.example .\.env rồi docker compose up -d --build.
+Nếu cập nhật từ trước v4.7.1: đọc docs/DATABASE-KHOI-TAO.md. Mặc định AUTH_MODE=local, không công bố internet ở chế độ này. Thanh toán mô phỏng, không thu tiền thật.
